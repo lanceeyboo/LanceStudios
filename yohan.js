@@ -27,11 +27,21 @@
     // State
     // ============================================================
     let isOpen = false;
+    let hasGreeted = false;
     let expandTimer = null;
     let collapseTimer = null;
 
-    // Quick question chips data
+    // Bilingual greeting pool shown after the opening typing animation
+    const initialGreetings = [
+        "Hi! I'm Yohan, Lance's AI Assistant. How can I help you today? Pick a question below or type your own!",
+        "Kumusta! Ako si Yohan, ang AI assistant ni Lance. Ano ang gusto mong malaman tungkol sa kanya? Pili ka lang sa baba o mag-type ng tanong!",
+        "Hello there! I'm Yohan, Lance Harvey's portfolio assistant. Feel free to explore his works, OJT portfolio, or ask me anything!",
+        "Uy, hello! Si Yohan 'to, digital assistant ni Lance dito sa website niya. Tanong ka lang tungkol sa projects, tools, o OJT portfolio niya!"
+    ];
+
+    // Quick question chips data with the pinned OJT portfolio chip first
     const quickQuestions = [
+        "Heyzine OJT Portfolio",
         "Who is Lance?",
         "What roles is he open for?",
         "Where did he study & intern?",
@@ -62,13 +72,13 @@
     window.addEventListener('load', alignWithHeader);
     window.addEventListener('resize', alignWithHeader);
 
-    // Render quick question chips with sparkle prefix
+    // Render quick question chips with the first chip pinned
     function renderChips() {
         chipsTrack.innerHTML = '';
-        quickQuestions.forEach(q => {
+        quickQuestions.forEach((q, idx) => {
             const chip = document.createElement('button');
             chip.type = 'button';
-            chip.className = 'yohan-chip';
+            chip.className = idx === 0 ? 'yohan-chip is-pinned' : 'yohan-chip';
             chip.innerHTML = '<span class="yohan-chip-sparkle">✦</span>' + q;
             chip.addEventListener('click', () => handleUserQuery(q));
             chipsTrack.appendChild(chip);
@@ -124,8 +134,9 @@
         scrollToBottom();
     }
 
-    // Show typing indicator
+    // Show typing indicator without creating duplicates
     function showTyping() {
+        hideTyping();
         const wrapper = document.createElement('div');
         wrapper.className = 'yohan-typing-wrapper';
         wrapper.id = 'yohan-typing-indicator';
@@ -180,6 +191,37 @@
     // Response Functions (Round-Robin Rotation — 3 Variations Each)
     // ============================================================
 
+    function getHeyzineResponse() {
+        const actionBtn = '<br><a href="https://heyzine.com/flip-book/10ba510ef9.html" target="_blank" rel="noopener noreferrer" class="yohan-action-btn" style="text-decoration:none;">Heyzine OJT Portfolio (Flipbook) ↗</a>';
+        const replies = [
+            'You can browse Lance\'s official <strong>Heyzine OJT Portfolio</strong> flipbook showcasing his Frontend Developer Internship journey and deliverables at NCMB!' + actionBtn,
+            'Available online ang <strong>Heyzine OJT Portfolio</strong> ni Lance! Nandoon ang highlights ng Frontend Developer Internship niya sa NCMB bilang BSCS student ng QCU.' + actionBtn,
+            'Gusto mong silipin ang internship flipbook ni Lance? Pindutin mo lang ang button sa baba para diretsong mabuksan ang <strong>Heyzine OJT Portfolio</strong>!' + actionBtn
+        ];
+        return { text: getRotatedReply('heyzine_ojt', replies), sender: 'Yohan' };
+    }
+
+    function getPortfolioResponse() {
+        const actions =
+            '<br><a href="https://heyzine.com/flip-book/10ba510ef9.html" target="_blank" rel="noopener noreferrer" class="yohan-action-btn" style="text-decoration:none;">Heyzine OJT Portfolio (Flipbook) ↗</a> ' +
+            '<button type="button" class="yohan-action-btn" onclick="if (window.openPdfPreview) { window.openPdfPreview(\'Assets/Borras-Porfolio.pdf\', \'Portfolio\'); } else { document.querySelector(\'[data-pdf-preview][data-pdf-title=\\\'Portfolio\\\']\')?.click(); }">Main Portfolio (PDF)</button>';
+        const replies = [
+            'Lance has two portfolios you can explore right now: his <strong>Heyzine OJT Portfolio</strong> flipbook from his NCMB internship and his <strong>Main Portfolio (PDF)</strong> showcasing his creative works and designs!' + actions,
+            'May dalawang portfolio si Lance na pwede mong silipin! Pili ka lang sa baba—yung <strong>Heyzine OJT Portfolio (Flipbook)</strong> niya o yung <strong>Main Portfolio (PDF)</strong> ng mga gawa at disenyo niya!' + actions,
+            'Eto ang parehong portfolio ni Lance Harvey: ang interactive <strong>Heyzine OJT Portfolio</strong> flipbook at ang full <strong>Main Portfolio (PDF)</strong> niya. Click mo lang kung alin gusto mong buksan!' + actions
+        ];
+        return { text: getRotatedReply('portfolio', replies), sender: 'Yohan' };
+    }
+
+    function getProvideLynxResponse() {
+        const replies = [
+            'Yes! Lance has an official profile on <strong>ProvideLynx</strong> at <em>providelynx.com/u/lanceeborras</em>. You can visit it directly using the button below!<br><button class="yohan-action-btn" onclick="yohanOpenExternal(\'https://providelynx.com/u/lanceeborras\')">Visit ProvideLynx Profile ↗</button>',
+            'Galing ka ba sa <strong>ProvideLynx</strong>? Welcome! Pwede mo ring balik-balikan ang ProvideLynx profile ni Lance sa <em>providelynx.com/u/lanceeborras</em>.<br><button class="yohan-action-btn" onclick="yohanOpenExternal(\'https://providelynx.com/u/lanceeborras\')">Visit ProvideLynx Profile ↗</button>',
+            'Active si Lance sa <strong>ProvideLynx</strong> (<em>providelynx.com/u/lanceeborras</em>)! Click mo lang ang button sa baba para pumunta sa profile niya.<br><button class="yohan-action-btn" onclick="yohanOpenExternal(\'https://providelynx.com/u/lanceeborras\')">Visit ProvideLynx Profile ↗</button>'
+        ];
+        return { text: getRotatedReply('providelynx', replies), sender: 'Yohan' };
+    }
+
     function getKaninResponse() {
         const statusEl = document.getElementById('hero-status-text');
         const currentStatus = statusEl ? statusEl.textContent : 'Currently Intern at NCMB';
@@ -193,9 +235,9 @@
 
     function getContactResponse() {
         const replies = [
-            'You can reach Lance directly via phone/SMS at <strong>+63 910 251 2362</strong> or email at <strong>borras.lanceharvey.belleca@gmail.com</strong>. You can also connect with him on Facebook (<em>/edu.lanceeborras</em>), LinkedIn (<em>/in/lance-harvey-borras</em>), and GitHub (<em>@lanceeyboo</em>).<br><button class="yohan-action-btn" onclick="yohanNavigateTo(\'#contact\')">Go to Contacts ↗</button>',
-            'Madali lang kontakin si Lance! Tawag or text ka sa <strong>+63 910 251 2362</strong>, or mag-send ng email sa <strong>borras.lanceharvey.belleca@gmail.com</strong>. Active din siya sa Facebook, LinkedIn, at GitHub!<br><button class="yohan-action-btn" onclick="yohanNavigateTo(\'#contact\')">Go to Contacts ↗</button>',
-            'Ready for inquiries si Lance! Save mo na \'to: Mobile <strong>+63 910 251 2362</strong> | Email <strong>borras.lanceharvey.belleca@gmail.com</strong>. Pwede mo ring pindutin ang button sa baba para mag-direct sa Contacts section!<br><button class="yohan-action-btn" onclick="yohanNavigateTo(\'#contact\')">Go to Contacts ↗</button>'
+            'You can reach Lance directly via phone/SMS at <strong>+63 910 251 2362</strong> or email at <strong>borras.lanceharvey.belleca@gmail.com</strong>. You can also connect with him on Facebook (<em>/edu.lanceeborras</em>), LinkedIn (<em>/in/lance-harvey-borras</em>), GitHub (<em>@lanceeyboo</em>), and ProvideLynx (<em>/u/lanceeborras</em>).<br><button class="yohan-action-btn" onclick="yohanNavigateTo(\'#contact\')">Go to Contacts ↗</button>',
+            'Madali lang kontakin si Lance! Tawag or text ka sa <strong>+63 910 251 2362</strong>, or mag-send ng email sa <strong>borras.lanceharvey.belleca@gmail.com</strong>. Active din siya sa Facebook, LinkedIn, GitHub, at ProvideLynx (<em>/u/lanceeborras</em>)!<br><button class="yohan-action-btn" onclick="yohanNavigateTo(\'#contact\')">Go to Contacts ↗</button>',
+            'Ready for inquiries si Lance! Save mo na \'to: Mobile <strong>+63 910 251 2362</strong> | Email <strong>borras.lanceharvey.belleca@gmail.com</strong> | ProvideLynx <em>providelynx.com/u/lanceeborras</em>. Pwede mo ring pindutin ang button sa baba para mag-direct sa Contacts section!<br><button class="yohan-action-btn" onclick="yohanNavigateTo(\'#contact\')">Go to Contacts ↗</button>'
         ];
         return { text: getRotatedReply('contact', replies), sender: 'Yohan' };
     }
@@ -299,12 +341,12 @@
         return { text: getRotatedReply('thanks_bye', replies), sender: 'Yohan' };
     }
 
-    // Fallback — Personal reply from Lance Harvey
+    // Fallback personal reply from Lance Harvey
     function getFallbackResponse() {
         const replies = [
-            'Hmm, mukhang hindi pa na-train ni Yohan yung sagot diyan! 😅 Pero ako na sasagot—pwede mo akong tanungin tungkol sa <strong>profile, works, tools, education, internship, o contact details</strong> ko, or pindutin mo lang yung mga quick questions sa baba!',
-            'Ako na muna sasagot dito boss, medyo nag-loading si Yohan sa tanong mo! 😂 Ask ka lang tungkol sa <strong>projects, tech stack, o contact info</strong> ko, or tap the quick chips below!',
-            'Pass muna si Yohan diyan kaya ako na sumingit! 👋 Kung may specific inquiry ka, i-text mo na lang ako sa <strong>+63 910 251 2362</strong> o i-check yung quick questions sa baba!'
+            'Sorry, hindi ko pa na-tratrain si Yohan para sagutin ang katanungan mo! 😅 Pero pwede mo akong tanungin tungkol sa <strong>profile, works, portfolio, tools, education, o contact details</strong> ko, or pindutin mo lang yung mga quick questions sa baba!',
+            'Sorry boss, hindi ko pa nata-train si Yohan para sagutin \'yan! 😂 Ako na muna sumagot—ask ka lang tungkol sa <strong>portfolio, projects, tech stack, o contact info</strong> ko, or tap the quick chips below!',
+            'Sorry, hindi ko pa nata-train si Yohan para sagutin ang tanong na \'yan! 👋 Kung may specific inquiry ka, pwede mo akong i-message directly sa <strong>+63 910 251 2362</strong>, sa <strong>ProvideLynx</strong>, o i-check yung quick questions sa baba!'
         ];
         return { text: getRotatedReply('lance_fallback', replies), sender: 'Lance Harvey', isPersonal: true };
     }
@@ -314,6 +356,9 @@
     // ============================================================
     function getBotResponse(query) {
         // Exact match for preset chip questions (highest priority)
+        if (query === "Heyzine OJT Portfolio") {
+            return getHeyzineResponse();
+        }
         if (query === "May kanin na ba, Boseng?") {
             return getKaninResponse();
         }
@@ -338,6 +383,21 @@
 
         const lower = query.toLowerCase();
 
+        // Match specific Heyzine, flipbook, and OJT portfolio queries first
+        if (/\b(heyzine|flip[\s-]?book|ojt(?:\s+(?:portfolio|porfolio|portpolio|portpolyo|portfollio|protfolio|portfolo|porftolio|portfolyo))?|internship\s+(?:portfolio|porfolio|portpolio|portpolyo|portfollio|protfolio|portfolo|porftolio|portfolyo))\b/i.test(lower)) {
+            return getHeyzineResponse();
+        }
+
+        // Match general portfolio keywords, common typos, and Tagalog equivalents
+        if (/\b(portfolio|porfolio|portpolio|portpolyo|portfollio|protfolio|portfolo|porftolio|portfolyo|compilation|showcase|sample\s*works?|mga\s*gawa|gawa(?:ng)?\s*(?:ni\s*)?lance|gawa(?:ng)?\s*studios|mga\s*(?:disenyo|designs?))\b/i.test(lower)) {
+            return getPortfolioResponse();
+        }
+
+        // Match ProvideLynx profile queries
+        if (/\b(providelynx|provide lynx|lynx)\b/i.test(lower)) {
+            return getProvideLynxResponse();
+        }
+
         // 1. Kanin / Live Status Easter Egg
         if (/\b(kanin|rice|boseng|gutom|kain|status)\b/i.test(lower)) {
             return getKaninResponse();
@@ -354,7 +414,7 @@
         }
 
         // 4. Works / Projects / Gallery
-        if (/\b(works|work|project|projects|portfolio|design|designs|poster|posters|logo|logos|merch|merchandise|gallery|3d)\b/i.test(lower)) {
+        if (/\b(works|work|project|projects|design|designs|poster|posters|logo|logos|merch|merchandise|gallery|3d)\b/i.test(lower)) {
             return getWorksResponse();
         }
 
@@ -441,6 +501,15 @@
         launcherWrapper.classList.remove('is-expanded');
         if (expandTimer) clearTimeout(expandTimer);
         if (collapseTimer) clearTimeout(collapseTimer);
+        if (!hasGreeted) {
+            hasGreeted = true;
+            showTyping();
+            setTimeout(() => {
+                hideTyping();
+                const greeting = initialGreetings[Math.floor(Math.random() * initialGreetings.length)];
+                appendMessage(greeting, false, 'Yohan');
+            }, 750);
+        }
         input.focus();
     }
 
@@ -494,6 +563,11 @@
         }
     };
 
+    // Open an external link safely in a new browser tab
+    window.yohanOpenExternal = function(url) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+    };
+
     // ============================================================
     // Header Expand/Compress Window Toggle
     // ============================================================
@@ -529,9 +603,6 @@
     // Initialization
     // ============================================================
     renderChips();
-
-    // Pre-populate initial bot greeting
-    appendMessage("Hi! I'm Yohan, Lance's AI Assistant. How can I help you today? Pick a question below or type your own!", false, 'Yohan');
 
     // Event Listeners
     btn.addEventListener('click', toggleChat);

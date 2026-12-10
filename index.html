@@ -77,11 +77,10 @@
             background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
         }
 
-        /* Prevent image selection and dragging to deter casual asset theft */
+        /* Prevent image selection to deter casual asset theft */
         img {
             -webkit-user-select: none;
             user-select: none;
-            -webkit-user-drag: none;
         }
 
         /* Floating Header */
@@ -281,6 +280,12 @@
             opacity: 1;
             transform: translateY(0);
         }
+        .reveal-delay-1 { --reveal-delay: 0.1s; }
+        .reveal-delay-2 { --reveal-delay: 0.2s; }
+        .reveal-delay-3 { --reveal-delay: 0.3s; }
+        .reveal-delay-4 { --reveal-delay: 0.4s; }
+        .reveal-delay-5 { --reveal-delay: 0.5s; }
+        .reveal-delay-6 { --reveal-delay: 0.6s; }
 
         /* Typewriter Titles */
         .section-title-wrapper {
@@ -628,8 +633,8 @@
             position: fixed;
             inset: 0;
             background: rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
             z-index: 1999;
             display: none;
         }
@@ -1030,8 +1035,8 @@
             justify-content: center;
             align-items: center;
             background: rgba(0, 0, 0, 0.65);
-            backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
             padding: 20px;
             box-sizing: border-box;
         }
@@ -1093,6 +1098,11 @@
             letter-spacing: 1px;
         }
         .modal-item-desc { margin: 0; font-size: 0.95rem; line-height: 1.6; opacity: 0.9; text-align: justify; }
+        .works-modal-link {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+        }
 
         /* Floating PDF preview modal */
         .pdf-preview-modal {
@@ -1106,8 +1116,8 @@
             justify-content: center;
             align-items: center;
             background: rgba(0, 0, 0, 0.65);
-            backdrop-filter: blur(6px);
             -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px);
             padding: 20px;
             box-sizing: border-box;
         }
@@ -1305,6 +1315,12 @@
         .icon-circle svg.fill-icon {
             fill: currentColor;
             stroke: none;
+        }
+        .contact-favicon-img {
+            width: 22px;
+            height: 22px;
+            object-fit: contain;
+            border-radius: 4px;
         }
 
         .skill-tag:hover .icon-circle,
@@ -1702,7 +1718,7 @@
 
         @media (max-width: 768px) {
             html { scroll-snap-type: none; }
-            .section { min-height: auto; padding: 120px 10px 40px 10px; }
+            .section { min-height: 0; padding: 120px 10px 40px 10px; }
             .floating-header { top: 10px; width: 95%; padding: 0 15px; }
             .footer-simple { width: 95%; padding: 0 15px; }
             .section-title-wrapper { width: 95%; }
@@ -2051,9 +2067,6 @@
             display: flex;
             flex-direction: column;
             gap: 14px;
-            /* Custom scrollbar */
-            scrollbar-width: thin;
-            scrollbar-color: rgba(128,128,128,0.45) transparent;
         }
         .yohan-messages::-webkit-scrollbar {
             width: 5px;
@@ -2197,8 +2210,6 @@
             gap: 6px;
             overflow-x: auto;
             overflow-y: hidden;
-            scrollbar-width: none;
-            -webkit-overflow-scrolling: touch;
             padding: 2px 4px;
             scroll-behavior: smooth;
         }
@@ -2224,6 +2235,11 @@
             border-color: var(--accent-blue);
             background-color: rgba(2, 132, 199, 0.14);
             color: var(--accent-blue);
+        }
+        .yohan-chip.is-pinned {
+            border-color: var(--accent-blue);
+            background-color: rgba(2, 132, 199, 0.1);
+            font-weight: 700;
         }
         .yohan-chip-sparkle {
             font-size: 0.85rem;
@@ -2363,8 +2379,8 @@
             width: 100vw;
             height: 100vh;
             z-index: 99999;
-            backdrop-filter: blur(15px);
             -webkit-backdrop-filter: blur(15px);
+            backdrop-filter: blur(15px);
             background-color: rgba(0, 0, 0, 0.3);
             display: flex;
             justify-content: center;
@@ -2376,41 +2392,107 @@
 
         .splash-card {
             background-color: var(--bg-color);
-            max-width: 450px;
-            padding: 35px 30px;
+            width: min(360px, 86vw);
+            aspect-ratio: 1 / 1;
+            padding: 28px 24px;
+            box-sizing: border-box;
             border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            transition: background-color 0.35s ease, box-shadow 0.35s ease;
         }
         .dark-mode .splash-card { box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5); }
+        .splash-card.is-loading,
+        .dark-mode .splash-card.is-loading {
+            background-color: transparent;
+            box-shadow: none;
+        }
 
-        .splash-content { text-align: center; }
+        .splash-content {
+            display: none;
+            width: 100%;
+            text-align: center;
+            animation: splashFadeIn 0.45s ease forwards;
+        }
+        @keyframes splashFadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
         .splash-heading {
             font-family: 'Tungsten', 'Bebas Neue', sans-serif;
-            font-size: 3.5rem;
+            font-size: clamp(2rem, 8.2vw, 2.5rem);
             font-weight: bold;
             text-transform: uppercase;
             text-align: center;
-            letter-spacing: 3px;
-            line-height: 1;
-            margin: 0 0 15px 0;
+            letter-spacing: 2px;
+            line-height: 1.08;
+            margin: 0 0 12px 0;
         }
         .splash-heading .title-open { color: var(--text-color); }
-        .splash-heading .title-portfolio { color: var(--accent-blue); }
-        .splash-title { font-size: 1.1rem; line-height: 1.6; font-weight: 400; margin-bottom: 25px; text-align: center; }
+        .splash-heading .title-portfolio {
+            color: var(--accent-blue);
+            display: inline-block;
+            white-space: nowrap;
+        }
+        .splash-title { font-size: 0.98rem; line-height: 1.5; font-weight: 400; margin: 0 0 18px 0; text-align: center; }
+        .splash-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+        }
+        .splash-actions .splash-btn {
+            min-width: 100px;
+            text-align: center;
+        }
         .splash-btn {
             background-color: var(--accent-blue);
             color: #fff;
-            border: none;
+            border: 2px solid var(--accent-blue);
             padding: 10px 25px;
+            font-family: inherit;
             font-size: 1rem;
             font-weight: bold;
+            line-height: 1.2;
             border-radius: 50px;
             cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            box-sizing: border-box;
+            transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s, color 0.3s;
         }
         .splash-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(2, 132, 199, 0.4); }
+        .splash-btn-secondary {
+            background: transparent;
+            color: var(--text-color);
+            border: 2px solid var(--text-color);
+        }
+        .splash-btn-secondary:hover {
+            background: var(--text-color);
+            color: var(--bg-color);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        .dark-mode .splash-btn-secondary:hover {
+            box-shadow: 0 10px 20px rgba(255, 255, 255, 0.15);
+        }
+        .splash-providelynx {
+            margin: 14px 0 0 0;
+            font-size: 0.85rem;
+            opacity: 0.85;
+            text-align: center;
+        }
+        .splash-providelynx-link {
+            text-decoration: underline;
+            color: var(--accent-blue);
+            font-weight: bold;
+        }
 
-        .splash-loader { text-align: center; font-weight: bold; font-size: 1.2rem; }
+        .splash-loader { display: block; text-align: center; font-weight: bold; font-size: 1.2rem; }
+        .splash-loader p { margin: 0; }
         .spinner-container {
             position: relative;
             width: 90px;
@@ -2769,12 +2851,6 @@
           .lance-footer-verse { width: 90%; }
         }
 
-        @media (max-width: 768px) {
-          .lance-footer-top-divider { width: 95%; }
-          .lance-footer-inner { width: 95%; padding: 0 64px; }
-          .lance-footer-verse { width: 95%; font-size: 0.8rem; }
-        }
-
         @media (max-width: 960px) {
           .lance-footer-main {
             flex-direction: column;
@@ -2786,17 +2862,32 @@
             width: 100%;
           }
           .lance-footer-nav-top {
-            justify-content: flex-start;
-            flex-wrap: wrap;
-            gap: clamp(16px, 3vw, 28px);
+            justify-content: space-between;
+            flex-wrap: nowrap;
+            gap: clamp(12px, 3vw, 28px);
           }
+        }
+
+        @media (max-width: 768px) {
+          .lance-footer-top-divider { width: 95%; }
+          .lance-footer-inner { width: 95%; padding: 0 16px; }
+          .lance-footer-verse { width: 95%; font-size: 0.8rem; }
         }
 
         @media (max-width: 600px) {
           .lance-footer-brand { max-width: 100%; min-width: 0; }
           .lance-footer-brand-title { font-size: 22px; }
-          .lance-footer-nav-top { flex-direction: column; gap: 20px; width: 100%; }
-          .lance-footer-nav-col { min-width: 0; width: 100%; }
+          .lance-footer-nav-top {
+            flex-direction: row;
+            flex-wrap: nowrap;
+            justify-content: space-between;
+            gap: 8px;
+            width: 100%;
+          }
+          .lance-footer-nav-col { min-width: 0; width: auto; flex: 0 1 auto; gap: 8px; }
+          .lance-footer-nav-title { font-size: clamp(10.5px, 3vw, 12.5px); }
+          .lance-footer-link-anim { font-size: clamp(10px, 2.9vw, 12px); }
+          .lance-footer-nav-links { gap: 8px; }
           .lance-footer-sub { flex-direction: column; text-align: center; }
           .lance-footer-backtop-btn { width: 100%; justify-content: center; }
         }
@@ -2806,13 +2897,8 @@
 
     <!-- Splash Screen -->
     <div id="splash-screen">
-        <div class="splash-card">
-            <div class="splash-content" id="splash-content">
-                <h1 class="splash-heading"><span class="title-open">WELCOME To</span> <span class="title-portfolio"> <br> Lance Studios</span></h1>
-                <p class="splash-title">This page is created for Lance Harvey B. Borras,<br> do you want to see unbelievable works?</p>
-                <button class="splash-btn" id="splash-yes-btn"> Of Course! </button>
-            </div>
-            <div class="splash-loader" id="splash-loader" style="display: none;">
+        <div class="splash-card is-loading">
+            <div class="splash-loader" id="splash-loader">
                 <div class="spinner-container">
                     <svg class="speedometer" viewBox="0 0 100 100">
                         <circle class="speed-track" cx="50" cy="50" r="44"></circle>
@@ -2820,7 +2906,16 @@
                     </svg>
                     <img src="Assets/lancestudios.png" alt="Lance Studios Logo" class="loader-logo">
                 </div>
-                <p>Please Wait, <br> the Anbilibabol is cooking!</p>
+                <p>Please wait</p>
+            </div>
+            <div class="splash-content" id="splash-content">
+                <h1 class="splash-heading"><span class="title-open">Welcome to</span><br><span class="title-portfolio">Lance's Portfolio</span></h1>
+                <p class="splash-title">Are you here to see Heyzine OJT Portfolio?</p>
+                <div class="splash-actions">
+                    <a href="https://heyzine.com/flip-book/10ba510ef9.html" target="_blank" rel="noopener noreferrer" class="splash-btn">Yes</a>
+                    <button type="button" class="splash-btn splash-btn-secondary" id="splash-continue-btn">No</button>
+                </div>
+                <p class="splash-providelynx">Are you from <a href="https://providelynx.com/u/lanceeborras" target="_blank" rel="noopener noreferrer" class="splash-providelynx-link">ProvideLynx</a>?</p>
             </div>
         </div>
     </div>
@@ -2899,16 +2994,16 @@
             </div>
 
             <!-- Location link in the top right corner -->
-            <a class="hero-location-link" href="https://drive.google.com/drive/folders/1Mc53J7pF70QyI8gpqP4Z9lKr25WypA-B?usp=sharing" target="_blank" rel="noopener noreferrer">
+            <a class="hero-location-link" href="https://heyzine.com/flip-book/10ba510ef9.html" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                 <span>Quezon City University</span>
-                <span class="location-tooltip" id="qcu-tooltip">Click here to see my Internship portfolio</span>
+                <span class="location-tooltip" id="qcu-tooltip">Click here to see Heyzine OJT Portfolio</span>
             </a>
 
             <!-- Editable status bubble in the top left -->
             <button class="hero-status-bubble" id="hero-status-bubble" type="button" title="Click to edit the status">
                 <span class="status-dot"></span>
-                <span class="status-text-content" id="hero-status-text">Hello! wala bang kanin Boseng?</span>
+                <span class="status-text-content" id="hero-status-text">Try my personal assistant, Yohan!</span>
             </button>
 
             <!-- Layer 3: Bottom-left content group -->
@@ -2988,7 +3083,7 @@
 
         <div class="works-container">
             <div class="works-cards">
-                <div class="work-card reveal-item" data-category="visuals" style="--reveal-delay: 0.1s;">
+                <div class="work-card reveal-item reveal-delay-1" data-category="visuals">
                     <div class="card-media">
                         <img class="card-slide" src="Assets/Visuals/Azure.jpg" alt="Azure" draggable="false">
                         <img class="card-slide" src="Assets/Visuals/OcccupationalSafety.png" alt="Occupational Safety" draggable="false">
@@ -3008,7 +3103,7 @@
                     </div>
                 </div>
 
-                <div class="work-card reveal-item" data-category="merchandise" style="--reveal-delay: 0.2s;">
+                <div class="work-card reveal-item reveal-delay-2" data-category="merchandise">
                     <div class="card-media">
                         <img class="card-slide" src="Assets/Merchandise/MAROON v2.png" alt="Maroon v2 Lanyard" draggable="false">
                         <img class="card-slide" src="Assets/Merchandise/CLICKER.png" alt="BSCS Clicker Lanyard" draggable="false">
@@ -3025,7 +3120,7 @@
                     </div>
                 </div>
 
-                <div class="work-card reveal-item" data-category="brands" style="--reveal-delay: 0.3s;">
+                <div class="work-card reveal-item reveal-delay-3" data-category="brands">
                     <div class="card-media">
                         <img class="card-slide" src="Assets/lancestudios.png" alt="Lance Studios Logo" draggable="false">
                         <img class="card-slide" src="Assets/Logo/Glory.png" alt="Glory in the Highest Bible School" draggable="false">
@@ -3052,7 +3147,7 @@
             <p class="section-subtitle">Some credentials achieved by Lance Harvey B. Borras.</p>
         </div>
 
-        <div class="cf-wrapper cert-cf reveal-item" id="cert-carousel" style="--reveal-delay: 0.1s;">
+        <div class="cf-wrapper cert-cf reveal-item reveal-delay-1" id="cert-carousel">
             <button class="nav-btn prevBtn" id="cert-prev" aria-label="Previous certificate"><</button>
             <div class="cf-item cf-landscape">
                 <img src="Assets/Certificates/24-03-01 Quiz Bee (Certificate of Participation).jpg" alt="Quiz Bee Certificate of Participation" draggable="false">
@@ -3076,9 +3171,9 @@
         </div>
 
         <div class="carousel-info">
-            <h3 id="cert-title" class="reveal-item" style="--reveal-delay: 0.2s;"></h3>
-            <p id="cert-type" class="highlight-type reveal-item" style="--reveal-delay: 0.3s;"></p>
-            <p id="cert-desc" class="work-description reveal-item" style="--reveal-delay: 0.4s;"></p>
+            <h3 id="cert-title" class="reveal-item reveal-delay-2"></h3>
+            <p id="cert-type" class="highlight-type reveal-item reveal-delay-3"></p>
+            <p id="cert-desc" class="work-description reveal-item reveal-delay-4"></p>
         </div>
     </section>
 
@@ -3090,35 +3185,35 @@
         </div>
 
         <div class="tools-grid">
-            <div class="tool-box reveal-item" style="--reveal-delay: 0.1s;">
+            <div class="tool-box reveal-item reveal-delay-1">
                 <h3>Visual Tools</h3>
                 <div class="tool-item"><img src="Assets/app/photoshop.png" alt="Photoshop" draggable="false"> Photoshop <span class="tool-dot dot-blue" title="Best"></span></div>
                 <div class="tool-item"><img src="Assets/app/canva.png" alt="Canva" draggable="false"> Canva <span class="tool-dot dot-green" title="Good"></span></div>
                 <div class="tool-item"><img src="https://cdn.simpleicons.org/figma/F24E1E" alt="Figma" draggable="false"> Figma <span class="tool-dot dot-blue" title="Best"></span></div>
                 <div class="tool-item"><img src="Assets/app/capcut.png" alt="CapCut" draggable="false"> CapCut <span class="tool-dot dot-green" title="Good"></span></div>
             </div>
-            <div class="tool-box reveal-item" style="--reveal-delay: 0.2s;">
+            <div class="tool-box reveal-item reveal-delay-2">
                 <h3>Languages</h3>
                 <div class="tool-item"><img src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML" draggable="false"> HTML <span class="tool-dot dot-blue" title="Best"></span></div>
                 <div class="tool-item"><img src="https://cdn.simpleicons.org/css/1572B6" alt="CSS" draggable="false"> CSS <span class="tool-dot dot-green" title="Good"></span></div>
                 <div class="tool-item"><img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScript" draggable="false"> JavaScript <span class="tool-dot dot-yellow" title="Still learning"></span></div>
                 <div class="tool-item"><img src="https://cdn.simpleicons.org/nodedotjs/5FA04E" alt="Node.js" draggable="false"> Node.js <span class="tool-dot dot-yellow" title="Still learning"></span></div>
             </div>
-            <div class="tool-box reveal-item" style="--reveal-delay: 0.3s;">
+            <div class="tool-box reveal-item reveal-delay-3">
                 <h3>Applications</h3>
                 <div class="tool-item"><img src="Assets/app/vscode.png" alt="VS Code" draggable="false"> VS Code <span class="tool-dot dot-blue" title="Best"></span></div>
                 <div class="tool-item"><img src="Assets/app/visualstudios.webp" alt="Visual Studio" draggable="false"> Visual Studio <span class="tool-dot dot-green" title="Good"></span></div>
                 <div class="tool-item"><img src="https://cdn.simpleicons.org/git/F05032" alt="Git" draggable="false"> Git <span class="tool-dot dot-green" title="Good"></span></div>
                 <div class="tool-item"><img src="https://cdn.simpleicons.org/github" alt="GitHub" class="mono-icon" draggable="false"> GitHub <span class="tool-dot dot-green" title="Good"></span></div>
             </div>
-            <div class="tool-box reveal-item" style="--reveal-delay: 0.4s;">
+            <div class="tool-box reveal-item reveal-delay-4">
                 <h3>AIs</h3>
                 <div class="tool-item"><img src="Assets/app/Gemini.png" alt="Gemini" draggable="false"> Gemini <span class="tool-dot dot-blue" title="Best"></span></div>
                 <div class="tool-item"><img src="Assets/app/Chatgpt.png" alt="ChatGPT" draggable="false"> ChatGPT <span class="tool-dot dot-blue" title="Best"></span></div>
                 <div class="tool-item"><img src="Assets/app/Claude.png" alt="Claude" draggable="false"> Claude <span class="tool-dot dot-green" title="Good"></span></div>
                 <div class="tool-item"><img src="Assets/app/DeepSeek.png" alt="DeepSeek" draggable="false"> DeepSeek <span class="tool-dot dot-yellow" title="Still learning"></span></div>
             </div>
-            <div class="tool-box tool-box-single reveal-item" style="--reveal-delay: 0.5s;">
+            <div class="tool-box tool-box-single reveal-item reveal-delay-5">
                 <h3>Presentation</h3>
                 <div class="tool-item"><img src="Assets/app/propresenter.png" alt="ProPresenter" draggable="false"> ProPresenter <span class="tool-dot dot-blue" title="Best"></span></div>
                 <div class="tool-item"><img src="Assets/app/obs.png" alt="OBS Studio" draggable="false"> OBS Studio <span class="tool-dot dot-blue" title="Best"></span></div>
@@ -3127,7 +3222,7 @@
             </div>
         </div>
 
-        <div class="tools-legend reveal-item" style="--reveal-delay: 0.6s;">
+        <div class="tools-legend reveal-item reveal-delay-6">
             <span class="legend-item"><span class="tool-dot dot-blue"></span> Best</span>
             <span class="legend-item"><span class="tool-dot dot-green"></span> Good</span>
             <span class="legend-item"><span class="tool-dot dot-yellow"></span> Still learning</span>
@@ -3338,13 +3433,13 @@
                     </div>
                 </a>
 
-                <a href="https://providelynx.com/u/lanceharveyborras" target="_blank" rel="noopener noreferrer" class="contact-card">
+                <a href="https://providelynx.com/u/lanceeborras" target="_blank" rel="noopener noreferrer" class="contact-card">
                     <div class="icon-circle">
-                        <img src="https://www.google.com/s2/favicons?domain=providelynx.com&sz=64" alt="ProvideLynx" style="width: 22px; height: 22px; object-fit: contain; border-radius: 4px;" onerror="this.onerror=null; this.src='https://providelynx.com/favicon.ico';">
+                        <img src="https://www.google.com/s2/favicons?domain=providelynx.com&sz=64" alt="ProvideLynx" class="contact-favicon-img" onerror="this.onerror=null; this.src='https://providelynx.com/favicon.ico';">
                     </div>
                     <div class="card-text">
                         <span class="card-label">PROVIDELYNX</span>
-                        <span class="card-value">providelynx.com/u/lanceharveyborras</span>
+                        <span class="card-value">providelynx.com/u/lanceeborras</span>
                     </div>
                 </a>
             </div>
@@ -3406,7 +3501,7 @@
                 <ul class="lance-footer-nav-links">
                   <li><a href="Assets/Borras-Resume.pdf" class="lance-footer-link-anim" data-pdf-preview data-pdf-title="Resume">Resume</a></li>
                   <li><a href="Assets/Borras-Porfolio.pdf" class="lance-footer-link-anim" data-pdf-preview data-pdf-title="Portfolio">Portfolio</a></li>
-                  <li><a href="https://providelynx.com/u/lanceharveyborras" target="_blank" rel="noopener noreferrer" class="lance-footer-link-anim">ProvideLynx</a></li>
+                  <li><a href="https://providelynx.com/u/lanceeborras" target="_blank" rel="noopener noreferrer" class="lance-footer-link-anim">ProvideLynx</a></li>
                 </ul>
               </div>
 
@@ -3464,7 +3559,7 @@
                 <h4 id="works-modal-item-title"></h4>
                 <p class="modal-item-sub" id="works-modal-item-sub"></p>
                 <p class="modal-item-desc" id="works-modal-item-desc"></p>
-                <a id="works-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="card-btn" style="display:inline-block; margin-top:15px; text-decoration:none;">See All Project</a>
+                <a id="works-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="card-btn works-modal-link">See All Project</a>
             </div>
         </div>
     </div>
@@ -4156,44 +4251,51 @@
         }
         setTimeout(roleTypeEffect, 1000);
 
-        // Block common devtools and view-source keyboard shortcuts
-        document.addEventListener('keydown', (e) => {
-            const k = e.key.toLowerCase();
-            const blocked =
-                e.key === 'F12' ||
-                (e.ctrlKey && e.shiftKey && (k === 'i' || k === 'c' || k === 'j')) ||
-                (e.metaKey && e.altKey && (k === 'i' || k === 'c' || k === 'j' || k === 'u')) ||
-                (e.ctrlKey && k === 'u');
-            if (blocked) e.preventDefault();
-        });
+        // Temporarily disabled for mobile view testing - re-enable before production
+        // document.addEventListener('keydown', (e) => {
+        //     const k = e.key.toLowerCase();
+        //     const blocked =
+        //         e.key === 'F12' ||
+        //         (e.ctrlKey && e.shiftKey && (k === 'i' || k === 'c' || k === 'j')) ||
+        //         (e.metaKey && e.altKey && (k === 'i' || k === 'c' || k === 'j' || k === 'u')) ||
+        //         (e.ctrlKey && k === 'u');
+        //     if (blocked) e.preventDefault();
+        // });
 
         // Splash screen entry overlay
         const splashScreen = document.getElementById('splash-screen');
+        const splashCard = splashScreen.querySelector('.splash-card');
         const splashContent = document.getElementById('splash-content');
         const splashLoader = document.getElementById('splash-loader');
-        const splashYesBtn = document.getElementById('splash-yes-btn');
+        const splashContinueBtn = document.getElementById('splash-continue-btn');
 
-        splashYesBtn.addEventListener('click', () => {
-            splashContent.style.display = 'none';
-            splashLoader.style.display = 'block';
+        // Randomize the speedometer fill duration between 3 and 5 seconds
+        const loadDuration = Math.floor(Math.random() * 2001) + 3000;
+        const speedoContainer = splashLoader.querySelector('.spinner-container');
+        const speedFill = splashLoader.querySelector('.speed-fill');
+        speedFill.style.transition = `stroke-dashoffset ${loadDuration}ms linear`;
+        setTimeout(() => speedoContainer.classList.add('filling'), 50);
 
-            // Kick the speedometer fill once the loader is visible
-            const speedoContainer = splashLoader.querySelector('.spinner-container');
-            setTimeout(() => speedoContainer.classList.add('filling'), 50);
+        // Reveal the welcome modal card once the circular loader completes
+        setTimeout(() => {
+            splashLoader.style.display = 'none';
+            splashCard.classList.remove('is-loading');
+            splashContent.style.display = 'block';
+        }, loadDuration + 50);
+
+        // Dismiss the splash overlay and reveal the hero section on continue
+        splashContinueBtn.addEventListener('click', () => {
+            splashScreen.classList.add('fade-out');
+            document.documentElement.classList.remove('no-scroll');
+            document.body.classList.remove('no-scroll');
+            document.querySelector('.hero-stack').classList.add('animate-in');
+            document.body.classList.add('hero-revealed');
+            document.querySelectorAll('.peeking-eye').forEach(eye => eye.classList.add('show-eyes'));
 
             setTimeout(() => {
-                splashScreen.classList.add('fade-out');
-                document.documentElement.classList.remove('no-scroll');
-                document.body.classList.remove('no-scroll');
-                document.querySelector('.hero-stack').classList.add('animate-in');
-                document.body.classList.add('hero-revealed');
-                document.querySelectorAll('.peeking-eye').forEach(eye => eye.classList.add('show-eyes'));
-
-                setTimeout(() => {
-                    splashScreen.remove();
-                }, 800);
-            }, 1550);
-        });
+                splashScreen.remove();
+            }, 800);
+        }, { once: true });
     </script>
     <script src="yohan.js" defer></script>
 </body>
