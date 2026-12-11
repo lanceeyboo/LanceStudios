@@ -2764,6 +2764,25 @@
           transform-origin: left center;
         }
 
+        .lance-footer-link-ext {
+          display: inline-flex;
+          align-items: center;
+          gap: 4px;
+        }
+
+        .lance-footer-ext-arrow {
+          width: 12px;
+          height: 12px;
+          flex-shrink: 0;
+          opacity: 0.75;
+          transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        .lance-footer-link-ext:hover .lance-footer-ext-arrow {
+          transform: translate(2px, -2px);
+          opacity: 1;
+        }
+
         /* Back to top — aligned with social icons row */
         .lance-footer-nav-bottom {
           margin-top: auto;
@@ -2886,7 +2905,9 @@
           }
           .lance-footer-nav-col { min-width: 0; width: auto; flex: 0 1 auto; gap: 8px; }
           .lance-footer-nav-title { font-size: clamp(10.5px, 3vw, 12.5px); }
-          .lance-footer-link-anim { font-size: clamp(10px, 2.9vw, 12px); }
+          .lance-footer-link-anim { font-size: clamp(10px, 2.9vw, 12px); white-space: normal; }
+          .lance-footer-link-ext { gap: 2px; }
+          .lance-footer-ext-arrow { width: 9px; height: 9px; }
           .lance-footer-nav-links { gap: 8px; }
           .lance-footer-sub { flex-direction: column; text-align: center; }
           .lance-footer-backtop-btn { width: 100%; justify-content: center; }
@@ -2910,7 +2931,7 @@
             </div>
             <div class="splash-content" id="splash-content">
                 <h1 class="splash-heading"><span class="title-open">Welcome to</span><br><span class="title-portfolio">Lance's Portfolio</span></h1>
-                <p class="splash-title">Are you here to see Heyzine OJT Portfolio?</p>
+                <p class="splash-title">Are you here to see <br> Heyzine OJT Portfolio?</p>
                 <div class="splash-actions">
                     <a href="https://heyzine.com/flip-book/135a9a5e11.html" target="_blank" rel="noopener noreferrer" class="splash-btn">Yes</a>
                     <button type="button" class="splash-btn splash-btn-secondary" id="splash-continue-btn">No</button>
@@ -3501,7 +3522,7 @@
                 <ul class="lance-footer-nav-links">
                   <li><a href="Assets/Borras-Resume.pdf" class="lance-footer-link-anim" data-pdf-preview data-pdf-title="Resume">Resume</a></li>
                   <li><a href="Assets/Borras-Porfolio.pdf" class="lance-footer-link-anim" data-pdf-preview data-pdf-title="Portfolio">Portfolio</a></li>
-                  <li><a href="https://providelynx.com/u/lanceeborras" target="_blank" rel="noopener noreferrer" class="lance-footer-link-anim">ProvideLynx</a></li>
+                  <li><a href="https://heyzine.com/flip-book/10ba510ef9.html" target="_blank" rel="noopener noreferrer" class="lance-footer-link-anim">Heyzine OJT</a></li>
                 </ul>
               </div>
 
@@ -3516,8 +3537,24 @@
               <div class="lance-footer-nav-col">
                 <a href="#contact" class="lance-footer-nav-title">Contacts</a>
                 <ul class="lance-footer-nav-links">
-                  <li><a href="https://www.linkedin.com/in/lance-harvey-borras/" target="_blank" rel="noopener noreferrer" class="lance-footer-link-anim">LinkedIn</a></li>
-                  <li><a href="https://github.com/lanceeyboo" target="_blank" rel="noopener noreferrer" class="lance-footer-link-anim">GitHub</a></li>
+                  <li>
+                    <a href="https://www.linkedin.com/in/lance-harvey-borras/" target="_blank" rel="noopener noreferrer" class="lance-footer-link-anim lance-footer-link-ext">
+                      <span>LinkedIn</span>
+                      <svg class="lance-footer-ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://github.com/lanceeyboo" target="_blank" rel="noopener noreferrer" class="lance-footer-link-anim lance-footer-link-ext">
+                      <span>GitHub</span>
+                      <svg class="lance-footer-ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://providelynx.com/u/lanceeborras" target="_blank" rel="noopener noreferrer" class="lance-footer-link-anim lance-footer-link-ext">
+                      <span>ProvideLynx</span>
+                      <svg class="lance-footer-ext-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                    </a>
+                  </li>
                 </ul>
               </div>
             </div>

@@ -192,7 +192,7 @@
     // ============================================================
 
     function getHeyzineResponse() {
-        const actionBtn = '<br><a href="https://heyzine.com/flip-book/10ba510ef9.html" target="_blank" rel="noopener noreferrer" class="yohan-action-btn" style="text-decoration:none;">Heyzine OJT Portfolio (Flipbook) ↗</a>';
+        const actionBtn = '<br><a href="https://heyzine.com/flip-book/135a9a5e11.html" target="_blank" rel="noopener noreferrer" class="yohan-action-btn" style="text-decoration:none;">Heyzine OJT Portfolio (Flipbook) ↗</a>';
         const replies = [
             'You can browse Lance\'s official <strong>Heyzine OJT Portfolio</strong> flipbook showcasing his Frontend Developer Internship journey and deliverables at NCMB!' + actionBtn,
             'Available online ang <strong>Heyzine OJT Portfolio</strong> ni Lance! Nandoon ang highlights ng Frontend Developer Internship niya sa NCMB bilang BSCS student ng QCU.' + actionBtn,
@@ -203,7 +203,7 @@
 
     function getPortfolioResponse() {
         const actions =
-            '<br><a href="https://heyzine.com/flip-book/10ba510ef9.html" target="_blank" rel="noopener noreferrer" class="yohan-action-btn" style="text-decoration:none;">Heyzine OJT Portfolio (Flipbook) ↗</a> ' +
+            '<br><a href="https://heyzine.com/flip-book/135a9a5e11.html" target="_blank" rel="noopener noreferrer" class="yohan-action-btn" style="text-decoration:none;">Heyzine OJT Portfolio (Flipbook) ↗</a> ' +
             '<button type="button" class="yohan-action-btn" onclick="if (window.openPdfPreview) { window.openPdfPreview(\'Assets/Borras-Porfolio.pdf\', \'Portfolio\'); } else { document.querySelector(\'[data-pdf-preview][data-pdf-title=\\\'Portfolio\\\']\')?.click(); }">Main Portfolio (PDF)</button>';
         const replies = [
             'Lance has two portfolios you can explore right now: his <strong>Heyzine OJT Portfolio</strong> flipbook from his NCMB internship and his <strong>Main Portfolio (PDF)</strong> showcasing his creative works and designs!' + actions,
